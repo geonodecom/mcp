@@ -60,7 +60,7 @@ For authenticated access, sign in with OAuth where your client supports it (see 
 ## Example: extract a page and answer with sources
 
 1. Configure the hosted endpoint in a client that supports remote Streamable HTTP MCP, then refresh its tools.
-2. Start with the extract tool available through anonymous discovery, or configure X-Api-Key through the client's secure credentials for account access.
+2. Start with the extract tool available through anonymous discovery, or for account access sign in with OAuth or configure X-Api-Key through the client's secure credentials.
 3. Ask the assistant to extract https://example.com as Markdown, summarize the returned page, and include its source URL.
 4. Inspect the actual tool response for an error before trusting the summary. Discovery alone does not prove that extraction completed.
 
