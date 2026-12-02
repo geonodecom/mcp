@@ -2,7 +2,7 @@
 
 # Geonode MCP Server: Web Scraping for AI Assistants
 
-Give MCP-compatible AI assistants web search and content collection tools. Extract pages, discover URLs, crawl sites and run batches for research and downstream analysis. Geonode offers limited keyless page extraction; an API key enables the full toolset, including JavaScript rendering and country targeting.
+Give MCP-compatible AI assistants web search and content collection tools. Extract pages, discover URLs, crawl sites and run batches for research and downstream analysis. Geonode offers limited keyless page extraction; signing in or an API key enables the full toolset, including JavaScript rendering and country targeting.
 
 **[Try Geonode for free](https://app.geonode.com/sign-up)**
 
@@ -23,13 +23,13 @@ Give MCP-compatible AI assistants web search and content collection tools. Extra
 | --- | --- |
 | Remote endpoint | `https://mcp.geonode.com/mcp` |
 | Transport | Streamable HTTP |
-| Account authentication | `X-Api-Key` header |
+| Account authentication | OAuth sign-in or `X-Api-Key` header |
 | Official registry ID | `com.geonode/mcp` |
 
 Connections to `https://scraper.geonode.io/mcp` keep working; it serves the same server.
 
 1. Add the endpoint as a remote HTTP MCP server in your assistant. Follow the [Geonode client setup documentation](https://docs.geonode.com/docs/scraper-api/guides/mcp/00_overview) for its configuration format.
-2. Refresh the tool list. Every tool is listed without a key, but only `extract` runs without one; the other tools need your Geonode API key and use your plan limits.
+2. Refresh the tool list. Every tool is listed without a key, but only `extract` runs without one; the other tools need you to sign in to Geonode or use your API key, and use your plan limits.
 3. When you are ready to make a request, ask your assistant to extract a specific URL as Markdown. Inspect the tool result before asking it to summarize the page.
 
 Client configuration formats differ. There is no universal JSON installation block in this repository, and the documented recipes are not a claim of tested installation in every client.
@@ -54,7 +54,7 @@ The script sends `initialize`, `notifications/initialized`, and `tools/list`. It
 
 Anonymous access is intended for limited synchronous extraction. JavaScript rendering and country targeting require authentication. Check the [current keyless limits](https://docs.geonode.com/docs/scraper-api/guides/mcp/01_use-without-an-api-key) before relying on it for a workflow.
 
-For authenticated access, create an API key in the [Geonode dashboard](https://app.geonode.com/) and set `X-Api-Key` through your client's credential or secure-header configuration. Keep the key out of prompts and committed files. Use the authenticated tool schemas returned by your client rather than assuming the anonymous tool list is complete.
+For authenticated access, sign in with OAuth where your client supports it (see the [connection guide](docs/connection.md)), or create an API key in the [Geonode dashboard](https://app.geonode.com/) and set `X-Api-Key` through your client's credential or secure-header configuration. Keep the key out of prompts and committed files. Use the authenticated tool schemas returned by your client rather than assuming the anonymous tool list is complete.
 
 <!-- BEGIN SHARED WORKFLOW GUIDE -->
 ## Example: extract a page and answer with sources
