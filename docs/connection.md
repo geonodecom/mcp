@@ -10,13 +10,13 @@ There are three ways to connect. Use the first one your client supports.
 
 ### 1. OAuth sign-in (recommended for Claude, Claude Code and ChatGPT)
 
-The server supports OAuth 2.1 sign-in. Your client finds the authorization server (`auth.geonode.com`) through `/.well-known/oauth-protected-resource` and opens your browser. Sign in to your Geonode account, choose the permissions and a required monthly request cap on the consent screen, then click **Allow**. If two-factor authentication is enabled on your account, you are asked for a code. No API key is copied into the client.
+The server supports OAuth 2.1 sign-in. Your client finds the authorization server (`auth.geonode.com`) through `/.well-known/oauth-protected-resource` and opens your browser. Sign in to your Geonode account (if two-factor authentication is enabled, you are asked for a code). The consent screen lists what the app can access; set the required monthly request cap and click **Allow**. An account without a plan gets the free plan when you click **Allow**. No API key is copied into the client.
 
 - **Claude Code:** run `claude mcp add --transport http geonode https://mcp.geonode.com/mcp`, start `claude`, run `/mcp`, select `geonode` and follow the browser steps to sign in.
-- **claude.ai:** on a Free, Pro, Max or Ultra plan, open the [Connectors directory](https://claude.ai/customize/connectors), select **Add**, then **Add custom connector**, enter a name and `https://mcp.geonode.com/mcp`, click **Continue**, then **Add**, and click **Connect** to sign in. On Team and Enterprise plans an Owner adds it under **Organization settings > Connectors** (**Add**, then **Custom**), and each member then clicks **Connect** on it in their connectors list. Claude Desktop uses the same connectors list.
+- **claude.ai:** on an individual plan, open the [Connectors directory](https://claude.ai/customize/connectors), select **Add**, then **Add custom connector**, enter a name and `https://mcp.geonode.com/mcp`, click **Continue**, then **Add**, and click **Connect** to sign in. On Team and Enterprise plans an Owner adds it under **Organization settings > Connectors** (**Add**, then **Custom**), and each member then clicks **Connect** on it in their connectors list. Claude Desktop uses the same connectors list.
 - **Other clients:** OAuth support differs between clients. Check your client's documentation; if it cannot sign in, use the API key below.
 
-Manage connections in the Geonode dashboard under **Settings > Connected apps**: it shows usage per connection and offers **Edit cap** and **Disconnect**. When the monthly cap is used up, the server returns HTTP 402 with a link to **Connected apps** and charges nothing.
+Manage connections in the Geonode dashboard under **Settings > Connected apps**: it shows usage per connection and offers **Edit cap** and **Disconnect**. Each connection has its own cap and counter, reset on the 1st of each month (UTC). Disconnecting and signing in again creates a new connection with a new counter. When the monthly cap is used up, the server returns HTTP 402 with a link to **Connected apps** and charges nothing.
 
 ### 2. `X-Api-Key` header (clients without OAuth, and scripts)
 
