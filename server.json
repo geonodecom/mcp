@@ -3,7 +3,7 @@
   "name": "com.geonode/mcp",
   "title": "Geonode MCP Server",
   "description": "Web data for agents. Extract web pages, crawl websites, discover URLs, and search the web.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "websiteUrl": "https://geonode.com",
   "repository": {
     "url": "https://github.com/geonodecom/mcp",
