@@ -34,7 +34,6 @@ Cost of one full run: 2 short agent runs on the SDK's default model and 1 Geonod
 2. **Without a key only `extract` works.** The other tools answer `FORBIDDEN` with a link to get a key.
 3. **Long jobs return a job ID.** `crawl`, `batch` and async `extract` return at once with a job ID; the model checks status with `job`, one agent turn per check. Raise `max_turns` for large jobs.
 4. **`setting_sources=[]` and `strict_mcp_config=True`** keep the settings, plugins and MCP servers of the local Claude Code install out of the agent. Drop them only if you want those.
-5. **No recipe for the Messages API MCP connector.** That connector sends credentials only as `Authorization: Bearer`, and the Geonode MCP server accepts a Bearer value only as an OAuth access token, not as an API key. With an API key, use this Agent SDK recipe.
 
 ## Verified run
 
