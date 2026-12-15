@@ -83,7 +83,8 @@ These recipes describe source-supported workflows. They have not been run as aut
 | --- | --- |
 | [Connection guide](docs/connection.md) | Endpoint, authentication and troubleshooting |
 | [Discovery example](examples/discover.py) | Inspect metadata and tool input schemas |
-| [OpenAI recipes](examples/openai/README.md) | Responses API and Agents SDK with an API key, tool allowlist and approvals |
+| [OpenAI recipes](examples/openai/README.md) | Responses API and Agents SDK with an API key and approvals |
+| [Claude recipe](examples/claude/README.md) | Claude Agent SDK with an API key |
 | [Offline tests](tests/test_discover.py) | Exercise JSON/SSE parsing and discovery flow |
 | [Source and release boundary](docs/source-and-releases.md) | Separate this repository from the hosted backend |
 

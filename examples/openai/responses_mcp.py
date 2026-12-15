@@ -1,21 +1,18 @@
 """Recipe: OpenAI Responses API + Geonode remote MCP.
 
 OpenAI's servers call https://mcp.geonode.com/mcp with your Geonode API key in X-Api-Key.
-Only `extract` and `job` are exposed, and every tool call waits for your code to approve it.
+The model gets every Geonode tool. Each call waits for your code to approve it; this example
+approves and logs every call, so replace `approve()` with your own rule if you need one.
 
     pip install -r requirements.txt
     export OPENAI_API_KEY=...  GEONODE_API_KEY=...
     python responses_mcp.py
 """
-import json
 import os
-from urllib.parse import urlparse
 
 from openai import OpenAI
 
 MODEL = "gpt-5.1"
-ALLOWED_TOOLS = ["extract", "job"]
-ALLOWED_HOSTS = {"example.com"}  # your app decides which sites the agent may fetch
 
 
 def geonode_tool(api_key: str) -> dict:
@@ -24,17 +21,13 @@ def geonode_tool(api_key: str) -> dict:
         "server_label": "geonode",
         "server_url": "https://mcp.geonode.com/mcp",
         "headers": {"X-Api-Key": api_key},
-        "allowed_tools": ALLOWED_TOOLS,
         "require_approval": "always",
     }
 
 
 def approve(call) -> bool:
-    """Approve an extract only for allowed hosts; approve job polling as is."""
-    if call.name == "job":
-        return True
-    url = json.loads(call.arguments).get("extract_request", {}).get("url", "")
-    return call.name == "extract" and urlparse(url).hostname in ALLOWED_HOSTS
+    """Approve every call; put your own rule here (for example, which sites may be fetched)."""
+    return True
 
 
 def ask(client: OpenAI, api_key: str, prompt: str):
@@ -65,23 +58,20 @@ def main() -> None:
     response, items = ask(client, key, "Extract https://example.com as markdown and quote its main heading.")
     listed = next(i for i in items if i.type == "mcp_list_tools")
     names = sorted(t.name for t in listed.tools)
-    assert names == sorted(ALLOWED_TOOLS), names
+    assert {"extract", "job", "crawl", "search"} <= set(names), names
     calls = [i for i in items if i.type == "mcp_call"]
     assert any(c.name == "extract" and not c.error for c in calls), calls
     assert "Example Domain" in response.output_text, response.output_text
     print("OK extract:", response.output_text[:120])
 
-    # 2. Approval rejects a host outside ALLOWED_HOSTS: no extract runs.
-    response, items = ask(client, key, "Extract https://www.python.org and quote its title. If you cannot, say BLOCKED.")
-    assert not any(i.type == "mcp_call" and i.name == "extract" and not i.error for i in items)
-    print("OK rejected host:", response.output_text[:120])
+    print(f"OK tools: {len(names)}")
 
-    # 3. Wrong Geonode key: no exception. The tool list still loads, the call comes back
-    #    as a tool error "401: Invalid API key", and the model answers anyway.
+    # 2. Wrong Geonode key: no exception. The tool list still loads, the call comes back
+    #    as a tool error "UNAUTHORIZED: Invalid API key" (HTTP 401), and the model answers anyway.
     #    Check mcp_call.error yourself; do not trust the text answer alone.
     response, items = ask(client, "wrong-key", "Extract https://example.com.")
     errors = [str(i.error) for i in items if i.type == "mcp_call" and i.error]
-    assert any("401" in e for e in errors), errors
+    assert any("401" in e or "UNAUTHORIZED" in e for e in errors), errors
     print("OK wrong key: tool error 401")
 
 
