@@ -3,31 +3,28 @@
 hosted: OpenAI's servers call Geonode (HostedMCPTool). Nothing to tune.
 local:  your process calls Geonode (MCPServerStreamableHttp). Any model provider; the key
         never leaves your machine; you must raise the 5 s tool timeout.
-Both expose only `extract` and `job` and ask your code to approve every call.
+Both give the model every Geonode tool and ask your code to approve each call; this example
+approves and logs every call, so replace `allowed()` with your own rule if you need one.
 
     pip install -r requirements.txt
     export OPENAI_API_KEY=...  GEONODE_API_KEY=...
     python agents_sdk_mcp.py
 """
 import asyncio
-import json
 import os
-from urllib.parse import urlparse
 
 from agents import Agent, HostedMCPTool, RunContextWrapper, Runner
-from agents.mcp import MCPServerStreamableHttp, create_static_tool_filter
+from agents.mcp import MCPServerStreamableHttp
 
 URL = "https://mcp.geonode.com/mcp"
-ALLOWED_TOOLS = ["extract", "job"]
-ALLOWED_HOSTS = {"example.com"}  # your app decides which sites the agent may fetch
-INSTRUCTIONS = "Use Geonode tools to read web pages. If a tool call is rejected, say BLOCKED."
+EXPECTED_TOOLS = {"extract", "job", "crawl", "search"}  # a sample of what the server lists
+INSTRUCTIONS = "Use Geonode tools to read web pages."
 
 
 def allowed(name: str, arguments: str) -> bool:
-    if name == "job":
-        return True
-    url = json.loads(arguments or "{}").get("extract_request", {}).get("url", "")
-    return name == "extract" and urlparse(url).hostname in ALLOWED_HOSTS
+    """Approve every call; put your own rule here (for example, which sites may be fetched)."""
+    print("approve:", name)
+    return True
 
 
 async def run_hosted(api_key: str, prompt: str):
@@ -40,7 +37,6 @@ async def run_hosted(api_key: str, prompt: str):
             "server_label": "geonode",
             "server_url": URL,
             "headers": {"X-Api-Key": api_key},
-            "allowed_tools": ALLOWED_TOOLS,
             "require_approval": "always",
         },
         on_approval_request=on_approval,
@@ -54,13 +50,12 @@ async def run_local(api_key: str, prompt: str):
         name="geonode",
         params={"url": URL, "headers": {"X-Api-Key": api_key}, "timeout": 30},
         client_session_timeout_seconds=120,  # default 5 s cuts off pages rendered with JavaScript
-        tool_filter=create_static_tool_filter(allowed_tool_names=ALLOWED_TOOLS),
         require_approval="always",
         cache_tools_list=True,
     ) as geonode:
         agent = Agent(name="Web data agent", instructions=INSTRUCTIONS, mcp_servers=[geonode])
         names = sorted(t.name for t in await geonode.list_tools(RunContextWrapper(None), agent))
-        assert names == sorted(ALLOWED_TOOLS), names
+        assert EXPECTED_TOOLS <= set(names), names
         result = await Runner.run(agent, prompt, max_turns=20)  # job polling takes extra turns
         while result.interruptions:  # the run pauses on each call that needs approval
             state = result.to_state()
@@ -94,18 +89,13 @@ async def main() -> None:
         assert any("Example Domain" in out for _, out in calls), calls
         if mode == "hosted":  # the tool list OpenAI loaded from Geonode
             listed = next(i.raw_item for i in result.new_items if i.type == "mcp_list_tools_item")
-            assert sorted(t.name for t in listed.tools) == sorted(ALLOWED_TOOLS), listed.tools
+            assert EXPECTED_TOOLS <= {t.name for t in listed.tools}, listed.tools
         print(f"OK {mode} extract:", result.final_output[:100].replace("\n", " "))
 
-        # 2. A host outside ALLOWED_HOSTS is rejected before Geonode is called.
-        result = await run(key, "Extract https://www.python.org and quote its title.")
-        assert not any("python.org" in out and "Welcome" in out for _, out in tool_calls(result))
-        print(f"OK {mode} rejected host:", result.final_output[:100].replace("\n", " "))
-
-        # 3. Wrong key: no exception; the call returns "401: Invalid API key" and the model
+        # 2. Wrong key: no exception; the call returns "UNAUTHORIZED: Invalid API key" (HTTP 401) and the model
         #    answers anyway. Check the tool output yourself.
         result = await run("wrong-key", "Extract https://example.com.")
-        assert any("401" in out for _, out in tool_calls(result)), tool_calls(result)
+        assert any("401" in out or "UNAUTHORIZED" in out for _, out in tool_calls(result)), tool_calls(result)
         print(f"OK {mode} wrong key: tool error 401")
 
 
