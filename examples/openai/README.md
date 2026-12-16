@@ -1,5 +1,7 @@
 # Geonode MCP recipes for OpenAI
 
+**[Try Geonode for free](https://app.geonode.com/sign-up)** · [MCP setup guide](https://docs.geonode.com/docs/scraper-api/guides/mcp/00_overview) · [Geonode API docs](https://docs.geonode.com/docs/scraper-api)
+
 Two runnable recipes against the hosted Geonode MCP server `https://mcp.geonode.com/mcp`:
 
 | File | What calls Geonode | Use when |
@@ -29,7 +31,7 @@ python agents_sdk_mcp.py
 
 Cost of one full run: about 10 short model calls (a few cents) and 3 Geonode extract requests of example.com, billed on your Geonode plan.
 
-## Limitations to state in the docs
+## Limitations
 
 1. **A wrong or missing key does not raise an exception.** The tool list still loads (it is public), the call comes back as a tool error `UNAUTHORIZED` "Invalid API key" (HTTP 401), and the model writes an answer anyway, sometimes from its own memory. Check `mcp_call.error` (Responses) or the tool output (Agents SDK) instead of trusting the text.
 2. **Local mode needs a longer timeout.** The SDK waits 5 s for a tool result by default; extraction with JavaScript rendering takes 10–60 s. Set `client_session_timeout_seconds=120`.
