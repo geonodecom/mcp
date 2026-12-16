@@ -54,7 +54,7 @@ The script sends `initialize`, `notifications/initialized`, and `tools/list`. It
 
 Anonymous access is intended for limited synchronous extraction. JavaScript rendering and country targeting require authentication. Check the [current keyless limits](https://docs.geonode.com/docs/scraper-api/guides/mcp/01_use-without-an-api-key) before relying on it for a workflow.
 
-For authenticated access, sign in with OAuth where your client supports it (see the [connection guide](docs/connection.md)), or create an API key in the [Geonode dashboard](https://app.geonode.com/) and set `X-Api-Key` through your client's credential or secure-header configuration. Keep the key out of prompts and committed files. Use the authenticated tool schemas returned by your client rather than assuming the anonymous tool list is complete.
+For authenticated access, sign in with OAuth where your client supports it (see [Connect with your Geonode account](https://docs.geonode.com/docs/scraper-api/guides/mcp/connect-with-geonode-account)), or create an API key in the [Geonode dashboard](https://app.geonode.com/) and set `X-Api-Key` through your client's credential or secure-header configuration. Keep the key out of prompts and committed files. Use the authenticated tool schemas returned by your client rather than assuming the anonymous tool list is complete.
 
 <!-- BEGIN SHARED WORKFLOW GUIDE -->
 ## Example: extract a page and answer with sources
