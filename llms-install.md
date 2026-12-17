@@ -2,6 +2,8 @@
 
 These steps are for an AI agent, such as Cline, that sets up this server for its user. The server is hosted: there is nothing to clone, build or run locally.
 
+[Try Geonode for free](https://app.geonode.com/signup) · [Cline setup guide](https://docs.geonode.com/docs/scraper-api/guides/mcp/13_cline)
+
 | Setting | Value |
 | --- | --- |
 | Server name | `geonode` |
@@ -63,4 +65,4 @@ The result contains the page with the title "Example Domain". Tell the user Geon
 | `UNAUTHORIZED`, "Invalid API key" | The key is wrong, revoked or a placeholder | Ask the user to write the correct key into the header |
 | `RATE_LIMITED` | Another call is running on the free plan, or the daily allowance is used up | Wait the `retry_after_seconds` it gives before one more call; if that is hours, tell the user instead of waiting |
 
-Every tool is listed without a key, but only `extract` runs without one. Setup guide: https://docs.geonode.com/docs/scraper-api/guides/mcp/13_cline
+Every tool is listed without a key, but only `extract` runs without one.
