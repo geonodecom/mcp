@@ -38,7 +38,7 @@ Cost of one full run: a few short model calls and about 1 billed Geonode extract
 
 ```
 OK tools listed
-OK extract: Here’s the extracted markdown from https://example.com:  ```markdown --- meta-viewport: width=device
+OK extract: Here’s the extracted markdown from https://example.com: (page text follows)
 OK wrong key: tool error UNAUTHORIZED
 exit=0
 ```
