@@ -1,6 +1,6 @@
 # Geonode MCP recipe for the Claude Agent SDK
 
-**[Try Geonode for free](https://app.geonode.com/sign-up)** · [MCP setup guide](https://docs.geonode.com/docs/scraper-api/guides/mcp/00_overview) · [Geonode API docs](https://docs.geonode.com/docs/scraper-api)
+**[Try Geonode for free](https://geonode.com)** · [MCP setup guide](https://docs.geonode.com/docs/scraper-api/guides/mcp/00_overview) · [Geonode API docs](https://docs.geonode.com/docs/scraper-api)
 
 `agent_sdk_mcp.py` connects an agent built with the [Claude Agent SDK](https://pypi.org/project/claude-agent-sdk/) (Python) to the hosted Geonode MCP server `https://mcp.geonode.com/mcp`.
 

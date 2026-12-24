@@ -4,7 +4,7 @@
 
 Give MCP-compatible AI assistants web search and content collection tools. Extract pages, discover URLs, crawl sites and run batches for research and downstream analysis. Geonode offers limited keyless page extraction; signing in or an API key enables the full toolset, including JavaScript rendering and country targeting.
 
-**[Try Geonode for free](https://app.geonode.com/sign-up)**
+**[Try Geonode for free](https://geonode.com)**
 
 [Integrations page](https://geonode.com/integrations/mcp) · [Geonode API docs](https://docs.geonode.com/docs/scraper-api) · [MCP setup guide](https://docs.geonode.com/docs/scraper-api/guides/mcp/00_overview) · [View source on GitHub](https://github.com/geonodecom/mcp) · [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.geonode%2Fmcp/versions/latest)
 
@@ -93,4 +93,4 @@ The Python SDK, CLI and framework toolkits are separate integrations. Installing
 
 For API or account questions, [contact Geonode](https://geonode.com/contact). For vulnerabilities, follow [SECURITY.md](SECURITY.md). Contributions use the [MIT license](LICENSE).
 
-**[Try Geonode for free](https://app.geonode.com/sign-up)**
+**[Try Geonode for free](https://geonode.com)**

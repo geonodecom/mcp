@@ -1,6 +1,6 @@
 # Geonode MCP recipes for OpenAI
 
-**[Try Geonode for free](https://app.geonode.com/sign-up)** · [MCP setup guide](https://docs.geonode.com/docs/scraper-api/guides/mcp/00_overview) · [Geonode API docs](https://docs.geonode.com/docs/scraper-api)
+**[Try Geonode for free](https://geonode.com)** · [MCP setup guide](https://docs.geonode.com/docs/scraper-api/guides/mcp/00_overview) · [Geonode API docs](https://docs.geonode.com/docs/scraper-api)
 
 Two runnable recipes against the hosted Geonode MCP server `https://mcp.geonode.com/mcp`:
 
