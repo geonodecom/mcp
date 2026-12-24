@@ -73,8 +73,6 @@ Use MCP when your assistant discovers and calls tools through the Model Context 
 Use the native Make.com, Zapier or self-hosted n8n connector when building scenarios or workflows in those platforms. Their available operations and access requirements differ from the MCP tool list.
 
 Anonymous access exposes limited extraction. For authenticated access, discover the actual tool schemas in your connected client instead of copying tool names or arguments from a framework toolkit.
-
-These recipes describe source-supported workflows. They have not been run as authenticated end-to-end examples in this review.
 <!-- END SHARED WORKFLOW GUIDE -->
 
 ## What is in this repository?

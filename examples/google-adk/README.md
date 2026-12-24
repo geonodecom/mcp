@@ -1,6 +1,6 @@
 # Geonode MCP recipe for Google ADK
 
-**[Try Geonode for free](https://geonode.com)** · [MCP setup guide](https://docs.geonode.com/docs/scraper-api/guides/mcp/00_overview) · [Geonode API docs](https://docs.geonode.com/docs/scraper-api)
+**[Try Geonode for free](https://geonode.com)** · [Google ADK setup guide](https://docs.geonode.com/docs/scraper-api/guides/mcp/10_code-recipes#google-adk) · [Geonode API docs](https://docs.geonode.com/docs/scraper-api)
 
 `adk_mcp.py` connects an [Agent Development Kit](https://adk.dev/) agent to the hosted Geonode MCP server `https://mcp.geonode.com/mcp`. It:
 - sends the Geonode API key in the `X-Api-Key` header, read from the environment; your process calls Geonode, so the key stays on your machine;
@@ -27,7 +27,7 @@ Cost of one full run: a few short model calls and about 1 billed Geonode extract
 ## Limitations
 
 1. **A wrong key does not raise an exception.** The tool list still loads (it is public), the call comes back as a tool error `UNAUTHORIZED` "Invalid API key", and the model writes an answer anyway. Check the tool output instead of trusting the text.
-2. **A call the client gave up on still runs and is billed.** Until it ends it counts toward the plan's concurrent request limit, so a quick retry can get `RATE_LIMITED` (`retryable: true`).
+2. **A call the client gave up on still runs and is billed.** Until it ends it counts toward the plan's concurrent request limit, so a quick retry can get `RATE_LIMITED`; its `retry_after_seconds` says how long to wait.
 3. **Long jobs take several agent steps.** `crawl`, `batch` and async `extract` return a job ID; the agent checks its status with a separate tool call.
 
 ## Verified run
