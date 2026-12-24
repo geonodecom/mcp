@@ -1,2 +1,2 @@
 google-adk[mcp]==2.17.1
-litellm==1.115.0
+litellm==1.106.2

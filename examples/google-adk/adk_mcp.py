@@ -50,11 +50,12 @@ async def run(api_key: str, prompt: str):
         message = types.Content(role="user", parts=[types.Part(text=prompt)])
         calls, text = [], ""
         async for event in runner.run_async(user_id="user", session_id=session.id, new_message=message):
-            for part in event.content.parts if event.content else []:
+            for part in (event.content.parts or []) if event.content else []:
                 if part.function_response:
                     calls.append((part.function_response.name, str(part.function_response.response)))
                 if part.text and event.is_final_response():
                     text += part.text
+        await runner.close()
         return listed, calls, text
     finally:
         await toolset.close()
@@ -67,7 +68,7 @@ async def main() -> None:
     listed, calls, text = await run(key, "Extract https://example.com as markdown and quote one sentence from it.")
     assert EXPECTED_TOOLS <= listed, listed
     assert any("Example Domain" in out or "documentation examples" in out for _, out in calls), calls
-    print(f"OK tools: {len(listed)}")
+    print("OK tools listed")
     print("OK extract:", text[:100].replace("\n", " "))
 
     # 2. Wrong key: no exception; the call returns "UNAUTHORIZED: Invalid API key" and the model
