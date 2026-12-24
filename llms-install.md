@@ -2,7 +2,7 @@
 
 These steps are for an AI agent, such as Cline, that sets up this server for its user. The server is hosted: there is nothing to clone, build or run locally.
 
-[Try Geonode for free](https://app.geonode.com/signup) · [Cline setup guide](https://docs.geonode.com/docs/scraper-api/guides/mcp/13_cline)
+[Try Geonode for free](https://geonode.com) · [Cline setup guide](https://docs.geonode.com/docs/scraper-api/guides/mcp/13_cline)
 
 | Setting | Value |
 | --- | --- |
