@@ -32,13 +32,13 @@ Cost of one full run: a few short model calls and about 1 billed Geonode extract
 
 ## Verified run
 
-- Date: 2026-12-24 11:22 UTC, fresh venv installed only from `requirements.txt`, Python 3.12.3.
-- Versions: google-adk 2.17.1, litellm 1.106.2. Model: `openai/gpt-5.4-mini` through LiteLLM. The Gemini default was not run.
+- Date: 2026-12-24 12:51 UTC, fresh venv installed only from `requirements.txt`, Python 3.12.3.
+- Versions: google-adk 2.17.1, litellm 1.106.2. Models: `gemini-flash-lite-latest` and `gemini-3-flash-preview` (both passed); `openai/gpt-5.4-mini` through LiteLLM passed at 11:22 UTC. `gemini-flash-latest` returned 503 (high demand) from the Gemini API during this run.
 - Server: https://mcp.geonode.com/mcp (production).
 
 ```
 OK tools listed
-OK extract: Here’s the extracted markdown from https://example.com: (page text follows)
+OK extract: Here is the extracted markdown from https://example.com: (page text follows)
 OK wrong key: tool error UNAUTHORIZED
 exit=0
 ```
